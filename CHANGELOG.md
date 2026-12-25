@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.06] - 2026-12-25
+
+### Changed
+- **Help** now names every button: Add folder..., Copy the command, and the HEVC (H.265), HDR10 / HLG, DTS sound and TrueHD sound ticks.
+
 ## [1.05] - 2026-12-13
 
 ### Changed

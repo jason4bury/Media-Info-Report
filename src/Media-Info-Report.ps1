@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Media Info Report v<version>".
 $script:AppName     = 'Media Info Report'
-$script:AppVersion  = '1.05'
+$script:AppVersion  = '1.06'
 $script:Description = 'PowerShell/WPF tool for reporting the resolution, codecs and audio of video files'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Media-Info-Report'
@@ -787,10 +787,10 @@ WHAT IT DOES
 Media Info Report lists every video in your folders with its resolution, video format, sound, subtitles, size and length, and points out the ones your TV may not play directly. It only reads the files; it never changes them.
 
 WHAT IT NEEDS
-ffprobe, part of the free FFmpeg, reads the video details. If it isn't found, the app says how to get it (in a command window: winget install Gyan.FFmpeg), or you can point Settings... at your own ffprobe.exe.
+ffprobe, part of the free FFmpeg, reads the video details. If it isn't found, the app says how to get it (in a command window: winget install Gyan.FFmpeg), or you can point Settings... at your own ffprobe.exe. Copy the command puts that command on the clipboard, ready to paste.
 
 SCANNING
-Settings... sets the folders to scan (your Videos folder to begin with; NAS shares and mapped drives work too) and what your TV plays (the Sony BRAVIA XR-42A90K to begin with). Scan reads four files at a time in the background, and Stop ends it early. The results are kept, so the next scan only reads new or changed files; Scan all again reads everything.
+Settings... sets the folders to scan (your Videos folder to begin with; NAS shares and mapped drives work too; Add folder... picks one and adds it to the list) and what your TV plays (the Sony BRAVIA XR-42A90K to begin with). Scan reads four files at a time in the background, and Stop ends it early. The results are kept, so the next scan only reads new or changed files; Scan all again reads everything.
 
 WHAT THE COLOURS MEAN
 Red: unlikely to play directly (for example a format your TV doesn't play, or sound it can't decode, so you'd see a picture with no sound). Amber: may need your media server to convert it, or may stutter. Green: should play.
@@ -802,7 +802,7 @@ REMOVING A FOLDER
 In Settings..., press Remove folder..., pick the folder, then press Save. It only comes off the list: the folder and its files stay where they are. Its videos leave the list at the next Scan.
 
 YOUR TV
-In Settings..., pick your TV (or the nearest) under Your TV: that ticks what it plays (HEVC, AV1, VP9, 4K, HDR, Dolby Vision, DTS, TrueHD and FLAC sound). Change any tick for your own choice. Tick the eARC box if a sound bar or AV receiver is plugged into the TV's eARC socket, as that takes TrueHD and DTS-HD sound straight through. Tick DTS in MKV files only if your TV reads DTS just from .mkv files: DTS in any other file is then flagged red (even with eARC) unless the file has another sound track the TV plays. You can also set the highest bit rate your TV copes with over your network. The checks follow those settings.
+In Settings..., pick your TV (or the nearest) under Your TV: that ticks what it plays (HEVC (H.265), AV1, VP9, 4K, HDR10 / HLG, Dolby Vision, DTS sound, TrueHD sound and FLAC sound). Change any tick for your own choice. Tick the eARC box if a sound bar or AV receiver is plugged into the TV's eARC socket, as that takes TrueHD and DTS-HD sound straight through. Tick DTS in MKV files only if your TV reads DTS just from .mkv files: DTS in any other file is then flagged red (even with eARC) unless the file has another sound track the TV plays. You can also set the highest bit rate your TV copes with over your network. The checks follow those settings.
 The Sony BRAVIA XR-42A90K (2022) choice takes its video and sound formats from Sony's list for that TV: H.264, HEVC (10-bit too) and VP9 up to 4K, no AV1; AAC, Dolby Digital, Dolby Digital Plus and DTS (the core track, in MKV files) sound. It doesn't play FLAC, and needs a sound system on eARC for TrueHD. While that TV is picked, each file type is checked against Sony's list too: which video and sound it can hold and how big the picture can be (for example VP9 only in MKV and WebM, MP3 only in AVI, and subtitles inside the file only in MKV). File types that aren't on the list are amber. Sony's list is for the TV's own player (USB and home network); Plex, Jellyfin and other apps on the TV may play more. Frame rates, levels and sample rates aren't checked. Changing a tick, other than eARC, makes it My own choice, which doesn't use the list. The HDR ticks and the other ready-made TVs are general guides, so check them against your own TV.
 
 THE LIST
