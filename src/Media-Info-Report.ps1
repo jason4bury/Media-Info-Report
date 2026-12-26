@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Media Info Report v<version>".
 $script:AppName     = 'Media Info Report'
-$script:AppVersion  = '1.06'
+$script:AppVersion  = '1.07'
 $script:Description = 'PowerShell/WPF tool for reporting the resolution, codecs and audio of video files'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Media-Info-Report'
@@ -287,7 +287,7 @@ function Test-DarkLook {
         'Dark' { return $true }
         'System' {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }  # deliberate: the Windows light/dark setting cannot be read, so the light look
         }
         default { return $false }
     }
@@ -564,7 +564,7 @@ public static class MiProbe {
                         using (var p = Process.Start(psi)) {
                             var outTask = p.StandardOutput.ReadToEndAsync();
                             var errTask = p.StandardError.ReadToEndAsync();
-                            if (!p.WaitForExit(60000)) { try { p.Kill(); } catch { } Results.Enqueue(new[] { f, "ffprobe took too long", "0" }); return; }
+                            if (!p.WaitForExit(60000)) { try { p.Kill(); } catch { /* best effort: ffprobe may have ended by itself; the file is noted as too slow either way */ } Results.Enqueue(new[] { f, "ffprobe took too long", "0" }); return; }
                             var json = outTask.Result;
                             if (p.ExitCode != 0 || string.IsNullOrWhiteSpace(json)) Results.Enqueue(new[] { f, (errTask.Result ?? "").Trim(), "0" });
                             else Results.Enqueue(new[] { f, json, "1" });
