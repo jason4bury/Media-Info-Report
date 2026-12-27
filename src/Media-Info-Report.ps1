@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Media Info Report v<version>".
 $script:AppName     = 'Media Info Report'
-$script:AppVersion  = '1.07'
+$script:AppVersion  = '1.08'
 $script:Description = 'PowerShell/WPF tool for reporting the resolution, codecs and audio of video files'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Media-Info-Report'
@@ -783,52 +783,128 @@ function Test-Item([MiItem]$Item) {
 #  Help
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
-WHAT IT DOES
+=== Getting started
+## What it does
 Media Info Report lists every video in your folders with its resolution, video format, sound, subtitles, size and length, and points out the ones your TV may not play directly. It only reads the files; it never changes them.
-
-WHAT IT NEEDS
+## What it needs
 ffprobe, part of the free FFmpeg, reads the video details. If it isn't found, the app says how to get it (in a command window: winget install Gyan.FFmpeg), or you can point Settings... at your own ffprobe.exe. Copy the command puts that command on the clipboard, ready to paste.
-
-SCANNING
-Settings... sets the folders to scan (your Videos folder to begin with; NAS shares and mapped drives work too; Add folder... picks one and adds it to the list) and what your TV plays (the Sony BRAVIA XR-42A90K to begin with). Scan reads four files at a time in the background, and Stop ends it early. The results are kept, so the next scan only reads new or changed files; Scan all again reads everything.
-
-WHAT THE COLOURS MEAN
-Red: unlikely to play directly (for example a format your TV doesn't play, or sound it can't decode, so you'd see a picture with no sound). Amber: may need your media server to convert it, or may stutter. Green: should play.
-
-CSV FILES AND EXCEL
-The CSV opens correctly in Excel with a double-click: names such as 1917, 007 or 3-10 stay as typed. To do that such names are written as ="1917" in the file, which is what you'll see in a plain text editor, or in a program other than a spreadsheet that reads the CSV. Ordinary titles are written as they are.
-
-REMOVING A FOLDER
+## Scanning
+- Settings... sets the folders to scan (your Videos folder to begin with; NAS shares and mapped drives work too; Add folder... picks one and adds it to the list) and what your TV plays (the Sony BRAVIA XR-42A90K to begin with).
+- Scan reads four files at a time in the background, and Stop ends it early.
+- The results are kept, so the next scan only reads new or changed files; Scan all again reads everything.
+## Removing a folder
 In Settings..., press Remove folder..., pick the folder, then press Save. It only comes off the list: the folder and its files stay where they are. Its videos leave the list at the next Scan.
 
-YOUR TV
-In Settings..., pick your TV (or the nearest) under Your TV: that ticks what it plays (HEVC (H.265), AV1, VP9, 4K, HDR10 / HLG, Dolby Vision, DTS sound, TrueHD sound and FLAC sound). Change any tick for your own choice. Tick the eARC box if a sound bar or AV receiver is plugged into the TV's eARC socket, as that takes TrueHD and DTS-HD sound straight through. Tick DTS in MKV files only if your TV reads DTS just from .mkv files: DTS in any other file is then flagged red (even with eARC) unless the file has another sound track the TV plays. You can also set the highest bit rate your TV copes with over your network. The checks follow those settings.
-The Sony BRAVIA XR-42A90K (2022) choice takes its video and sound formats from Sony's list for that TV: H.264, HEVC (10-bit too) and VP9 up to 4K, no AV1; AAC, Dolby Digital, Dolby Digital Plus and DTS (the core track, in MKV files) sound. It doesn't play FLAC, and needs a sound system on eARC for TrueHD. While that TV is picked, each file type is checked against Sony's list too: which video and sound it can hold and how big the picture can be (for example VP9 only in MKV and WebM, MP3 only in AVI, and subtitles inside the file only in MKV). File types that aren't on the list are amber. Sony's list is for the TV's own player (USB and home network); Plex, Jellyfin and other apps on the TV may play more. Frame rates, levels and sample rates aren't checked. Changing a tick, other than eARC, makes it My own choice, which doesn't use the list. The HDR ticks and the other ready-made TVs are general guides, so check them against your own TV.
+=== The list
+## What the colours mean
+- Red: unlikely to play directly (for example a format your TV doesn't play, or sound it can't decode, so you'd see a picture with no sound).
+- Amber: may need your media server to convert it, or may stutter.
+- Green: should play.
+## Finding and opening
+- Problems only hides the ones that should play.
+- Type in the search box to find a film by name, format or folder.
+- Click a line to see everything about it on the right; double-click (or Play) to play it, and Open folder to see it in Explorer.
+## Saving the list
+- Export CSV saves the videos shown in the list as a CSV file for Excel and other spreadsheets.
+- HTML report saves them as a page to open in any browser, print or share.
+- Both save only what's shown, so untick Problems only and clear the search to save every video.
+## CSV files and Excel
+The CSV opens correctly in Excel with a double-click: names such as 1917, 007 or 3-10 stay as typed. To do that such names are written as ="1917" in the file, which is what you'll see in a plain text editor, or in a program other than a spreadsheet that reads the CSV. Ordinary titles are written as they are.
 
-THE LIST
-Problems only hides the ones that should play. Type in the search box to find a film by name, format or folder. Click a line to see everything about it on the right; double-click (or Play) to play it, and Open folder to see it in Explorer. Export CSV saves the videos shown in the list as a CSV file for Excel and other spreadsheets. HTML report saves them as a page to open in any browser, print or share. Both save only what's shown, so untick Problems only and clear the search to save every video.
+=== Your TV
+## Picking your TV
+In Settings..., pick your TV (or the nearest) under Your TV: that ticks what it plays (HEVC (H.265), AV1, VP9, 4K, HDR10 / HLG, Dolby Vision, DTS sound, TrueHD sound and FLAC sound). Change any tick for your own choice.
+- Tick the eARC box if a sound bar or AV receiver is plugged into the TV's eARC socket, as that takes TrueHD and DTS-HD sound straight through.
+- Tick DTS in MKV files only if your TV reads DTS just from .mkv files: DTS in any other file is then flagged red (even with eARC) unless the file has another sound track the TV plays.
+- You can also set the highest bit rate your TV copes with over your network.
+The checks follow those settings.
+## Sony BRAVIA XR-42A90K
+The Sony BRAVIA XR-42A90K (2022) choice takes its video and sound formats from Sony's list for that TV: H.264, HEVC (10-bit too) and VP9 up to 4K, no AV1; AAC, Dolby Digital, Dolby Digital Plus and DTS (the core track, in MKV files) sound. It doesn't play FLAC, and needs a sound system on eARC for TrueHD.
+- While that TV is picked, each file type is checked against Sony's list too: which video and sound it can hold and how big the picture can be (for example VP9 only in MKV and WebM, MP3 only in AVI, and subtitles inside the file only in MKV). File types that aren't on the list are amber.
+- Sony's list is for the TV's own player (USB and home network); Plex, Jellyfin and other apps on the TV may play more.
+- Frame rates, levels and sample rates aren't checked.
+- Changing a tick, other than eARC, makes it My own choice, which doesn't use the list.
+The HDR ticks and the other ready-made TVs are general guides, so check them against your own TV.
 
-LOOK
+=== More
+## Look
 The Look button switches between Light, Dark and the same as Windows, from the next start.
 '@
 
 function Show-Help {
+    <# Help, one page per topic (buttons along the top). -Topic opens a page, such as More. #>
+    param([string]$Topic = 'Getting started', $Owner = $script:Window)
     $x = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="640" Height="580" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        FontFamily="Segoe UI" FontSize="13" Background="{Card}" Foreground="{Ink}">
+        Width="1100" Height="880" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14.5" Background="{Card}" Foreground="{Ink}">
   <Window.Resources>
 STYLES
   </Window.Resources>
-  <DockPanel Margin="22,18,22,16">
+  <DockPanel Margin="24,18,24,16">
+    <WrapPanel x:Name="HelpTabs" DockPanel.Dock="Top" Margin="0,0,0,14"/>
     <Button x:Name="HelpClose" DockPanel.Dock="Bottom" Content="Close" HorizontalAlignment="Right" MinWidth="80" Margin="0,14,0,0" IsCancel="True" IsDefault="True"/>
-    <ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock x:Name="HelpText" TextWrapping="Wrap" LineHeight="20"/></ScrollViewer>
+    <Border BorderBrush="{Line}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+      <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,14,0" MaxWidth="880" HorizontalAlignment="Left"/></ScrollViewer>
+    </Border>
   </DockPanel>
 </Window>
 '@.Replace('STYLES', $script:Styles)
-    $w = New-XamlWindow $x $script:Window
+    $w = New-XamlWindow $x $Owner
     $w.Title = "$script:AppName Help"
-    $w.FindName('HelpText').Text = $script:HelpText
+    $pages = [ordered]@{}
+    $name = ''
+    foreach ($line in ($script:HelpText -split "`r?`n")) {
+        if ($line -match '^=== (.+)$') { $name = $Matches[1]; $pages[$name] = New-Object System.Collections.Generic.List[string]; continue }
+        if ($name) { $pages[$name].Add($line) }
+    }
+    $state = @{ Window = $w; Pages = $pages; Host = $w.FindName('HelpHost'); Scroll = $w.FindName('HelpScroll'); Tabs = $w.FindName('HelpTabs'); Buttons = @{} }
+    $state.Show = {
+        param($st, [string]$Page)
+        $hostPanel = $st.Host
+        $hostPanel.Children.Clear()
+        foreach ($k in $st.Buttons.Keys) {
+            $b = $st.Buttons[$k]
+            if ($k -eq $Page) { $b.Style = $st.Window.FindResource('Accent') } else { $b.ClearValue([Windows.FrameworkElement]::StyleProperty) }
+        }
+        $title = New-Object Windows.Controls.TextBlock
+        $title.Text = $Page; $title.FontSize = 22; $title.FontWeight = 'SemiBold'; $title.Margin = '0,0,0,4'
+        [void]$hostPanel.Children.Add($title)
+        foreach ($line in $st.Pages[$Page]) {
+            if (-not $line.Trim()) { continue }
+            $tb = New-Object Windows.Controls.TextBlock
+            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 22
+            if ($line -match '^## (.+)$') {
+                $tb.Text = $Matches[1]; $tb.FontWeight = 'SemiBold'; $tb.FontSize = 16; $tb.Foreground = Get-Brush 'Accent'; $tb.Margin = '0,16,0,6'
+                [void]$hostPanel.Children.Add($tb); continue
+            }
+            $mark = ''
+            if ($line -match '^(\d+)\. (.+)$') { $mark = "$($Matches[1])."; $line = $Matches[2] }
+            elseif ($line -match '^- (.+)$') { $mark = [string][char]0x2022; $line = $Matches[1] }
+            if ($mark) {
+                $row = New-Object Windows.Controls.DockPanel
+                $row.Margin = '6,2,0,4'
+                $m = New-Object Windows.Controls.TextBlock
+                $m.Text = $mark; $m.Width = 26; $m.Foreground = Get-Brush 'Accent'; $m.FontWeight = 'SemiBold'; $m.LineHeight = 22
+                [Windows.Controls.DockPanel]::SetDock($m, 'Left')
+                $tb.Text = $line
+                [void]$row.Children.Add($m); [void]$row.Children.Add($tb)
+                [void]$hostPanel.Children.Add($row); continue
+            }
+            $tb.Text = $line; $tb.Margin = '0,0,0,6'
+            [void]$hostPanel.Children.Add($tb)
+        }
+        $st.Scroll.ScrollToTop()
+    }
+    foreach ($p in $pages.Keys) {
+        $b = New-Object Windows.Controls.Button
+        $b.Content = $p; $b.Margin = '0,0,8,8'; $b.MinWidth = 90; $b.Tag = @{ St = $state; Page = $p }
+        $b.Add_Click({ & $this.Tag.St.Show $this.Tag.St $this.Tag.Page })
+        $state.Buttons[$p] = $b
+        [void]$state.Tabs.Children.Add($b)
+    }
+    if (-not $pages.Contains($Topic)) { $Topic = @($pages.Keys)[0] }
+    & $state.Show $state $Topic
     $w.FindName('HelpClose').Add_Click({ [Windows.Window]::GetWindow($this).Close() })
     [void]$w.ShowDialog()
 }
