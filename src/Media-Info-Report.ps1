@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Media Info Report v<version>".
 $script:AppName     = 'Media Info Report'
-$script:AppVersion  = '1.08'
+$script:AppVersion  = '1.09'
 $script:Description = 'PowerShell/WPF tool for reporting the resolution, codecs and audio of video files'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Media-Info-Report'
@@ -829,6 +829,8 @@ The HDR ticks and the other ready-made TVs are general guides, so check them aga
 === More
 ## Look
 The Look button switches between Light, Dark and the same as Windows, from the next start.
+## Opening Help
+Press F1 (or the Help button) to open this Help.
 '@
 
 function Show-Help {
@@ -1128,7 +1130,7 @@ STYLES
           <Button x:Name="BtnCsv" Content="Export CSV" ToolTip="Save the videos shown in the list as a CSV file for Excel and other spreadsheets. Untick Problems only to save them all."/>
           <Button x:Name="BtnReport" Content="HTML report" ToolTip="Save the videos shown in the list as a web page to open, print or share. Untick Problems only to save them all."/>
           <Button x:Name="BtnLook"/>
-          <Button x:Name="BtnHelp" Content="Help"/>
+          <Button x:Name="BtnHelp" Content="Help" ToolTip="Help (F1)"/>
           <Button x:Name="BtnAbout" Content="About" Margin="0"/>
         </StackPanel>
         <TextBlock x:Name="TxtStatus" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{Soft}" Margin="0,0,16,0"/>
@@ -1510,6 +1512,7 @@ try {
         Set-Status 'Look saved. It is used the next time the app starts.'
     })
     $ui.BtnHelp.Add_Click({ Show-Help })
+    $window.Add_PreviewKeyDown({ param($s, $e) if ($e.Key -eq 'F1') { $e.Handled = $true; Show-Help } })
     $ui.BtnAbout.Add_Click({ Show-About -Owner $window })
     $ui.BtnSettings.Add_Click({ Invoke-Safely { Show-SettingsWindow; [void](Show-ProbeBanner); Update-Summary } })
     $ui.BtnScan.Add_Click({ Invoke-Safely { Start-Scan } })
